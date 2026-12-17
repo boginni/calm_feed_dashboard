@@ -1,0 +1,26 @@
+import 'package:feature_auth_settings/feature_auth_settings.dart';
+import 'package:feature_settings/feature_settings.dart';
+
+import 'settings_store.dart';
+
+class SettingsController {
+  final Settings settings;
+  final SettingsStore store;
+  final AccountSettingsController accountController;
+
+  const SettingsController(
+    this.settings, {
+    required this.store,
+    required this.accountController,
+  });
+
+  void init() {
+    accountController.init();
+  }
+
+  void setThemeMode(ThemeModeEnum themeMode) =>
+      settings.set(AppearanceSettings.themeMode, themeMode);
+
+  void setLanguage(String? language) =>
+      settings.set(AppearanceSettings.language, language);
+}

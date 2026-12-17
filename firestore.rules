@@ -1,0 +1,174 @@
+rules_version = '2';
+
+// Calm Feed. The relay writes with a service account, which these rules don't limit: usage, devices, stats,
+// hosts' runtime fields and status. People sign in with Firebase Auth; admins have the custom claim
+// admin: true, set with relay-server/bin/set-admin. Titles and verdicts are never stored here: counts and
+// settings only.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function changes(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function validSources(list) {
+      return list is list && list.size() <= 3 && list.toSet().hasOnly(['host', 'free', 'paid']);
+    }
+
+    // The relay a PC connects to; empty for the one users are pointed to.
+    function validRelayChoice() {
+      return !('relayId' in request.resource.data) || request.resource.data.relayId == ''
+        || validId(request.resource.data.relayId);
+    }
+
+    function validId(id) {
+      return id.matches('^[a-z0-9][a-z0-9-]{0,39}$');
+    }
+
+    // Where users are sent, read by the extension once signed in. Set only by an admin, with "Point users here"
+    // (Infrastructure -> Relay servers).
+    match /config/relay {
+      allow read: if signedIn();
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['relayUrl']) && validPointedUrl();
+      allow update: if isAdmin() && changes(['relayUrl']) && validPointedUrl();
+    }
+
+    function validPointedUrl() {
+      return request.resource.data.relayUrl is string && request.resource.data.relayUrl.size() <= 200
+        && request.resource.data.relayUrl.matches('^https?://[^ ]+$');
+    }
+
+    // The relay servers, added by admins with a name and an address. Relays never write here.
+    match /relays/{relayId} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && validId(relayId) && request.resource.data.keys().hasOnly(['name', 'url']) && validRelay();
+      allow update: if isAdmin() && changes(['name', 'url']) && validRelay();
+    }
+
+    function validRelay() {
+      return request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.url is string && request.resource.data.url.size() <= 200
+        && (request.resource.data.url == '' || request.resource.data.url.matches('^https?://[^ ]+$'));
+    }
+
+    // The relay's public keys, which the extension encrypts titles with. The relay publishes them; an admin can
+    // revoke one (the relay then refuses it and makes a new one).
+    match /config/relayKeys {
+      allow read: if signedIn();
+      allow update: if isAdmin() && changes(['revoked'])
+        && request.resource.data.revoked is list && request.resource.data.revoked.size() <= 20;
+    }
+
+    // What every user may use and their monthly limit (null is none). Read by each user's dashboard; set by admins.
+    match /config/usage {
+      allow read: if signedIn();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['allowedSources', 'monthlyLimit'])
+        && validSources(request.resource.data.allowedSources)
+        && (request.resource.data.monthlyLimit == null || request.resource.data.monthlyLimit is int);
+    }
+
+    // The LLM APIs the relay may ask, edited in the admin dashboard; the relay re-reads them every minute.
+    // HTTPS only (keys travel with every call), except an API on the relay's own machine.
+    // Anyone may list the providers and their privacy facts: the extension shows them before signing in.
+    // API keys are never here (providerKeys, write-only).
+    match /providers/{name} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && validId(name)
+        && request.resource.data.tier in ['free', 'paid']
+        && request.resource.data.baseUrl is string && request.resource.data.baseUrl.matches('^(https://.+|http://(127[.]0[.]0[.]1|localhost)(:[0-9]+)?(/.*)?)$')
+        && request.resource.data.model is string
+        && request.resource.data.enabled is bool
+        // What users are told before agreeing to send titles here (see users/{uid}.consents).
+        && (!('privacyUrl' in request.resource.data) || request.resource.data.privacyUrl == ''
+            || request.resource.data.privacyUrl.matches('^https://[^ ]+$'))
+        && (!('trainsOnData' in request.resource.data) || request.resource.data.trainsOnData == null
+            || request.resource.data.trainsOnData is bool)
+        && (!('policyVersion' in request.resource.data) || request.resource.data.policyVersion is int)
+        && (!('fake' in request.resource.data) || request.resource.data.fake is bool)
+        // The only relay that uses it; empty for every relay.
+        && (!('relayId' in request.resource.data) || request.resource.data.relayId == ''
+            || validId(request.resource.data.relayId))
+        && (!('resultLifetimeSeconds' in request.resource.data)
+            || request.resource.data.resultLifetimeSeconds == null
+            || (request.resource.data.resultLifetimeSeconds is int && request.resource.data.resultLifetimeSeconds > 0));
+    }
+
+    // API keys: admins can set or remove one, nobody can read it back. Only the relay (service account) can.
+    match /providerKeys/{name} {
+      allow read: if false;
+      allow create, update: if isAdmin() && validId(name)
+        && request.resource.data.keys().hasOnly(['key', 'updatedAt'])
+        && request.resource.data.key is string && request.resource.data.key.size() > 0;
+      allow delete: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // The user picks which allowed sources to use, agrees to who may read their titles (consents: one entry per
+      // AI provider, with the policy version agreed to, plus sharedHosts), sets their relay's address (relayUrl,
+      // empty for the published one), and the extension uploads its settings;
+      // an admin sets what the user may use. Nobody else changes anything.
+      allow update: if
+        (isOwner(uid) && changes(['audit', 'extension', 'consents', 'relayUrl'])
+          && (!('audit' in request.resource.data) || validSources(request.resource.data.audit.sources))
+          && (!('relayUrl' in request.resource.data) || (request.resource.data.relayUrl is string
+              && request.resource.data.relayUrl.size() <= 200
+              && (request.resource.data.relayUrl == '' || request.resource.data.relayUrl.matches('^https?://[^ ]+$'))))
+          && (!('consents' in request.resource.data)
+              || (request.resource.data.consents is map && request.resource.data.consents.size() <= 50)))
+        || (isAdmin() && changes(['customUsage', 'allowedSources', 'monthlyLimit', 'plan'])
+          && (!('customUsage' in request.resource.data) || request.resource.data.customUsage is bool)
+          && (!('allowedSources' in request.resource.data) || validSources(request.resource.data.allowedSources))
+          && (!('monthlyLimit' in request.resource.data) || request.resource.data.monthlyLimit == null
+              || request.resource.data.monthlyLimit is int));
+
+      // Admins may clear their own usage, for testing (Account -> Test data). Not other users': a user who could
+      // delete theirs would reset their monthly limit.
+      match /usage/{day} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow delete: if isOwner(uid) && isAdmin();
+      }
+
+      match /devices/{deviceId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // PCs lending their GPU. Admins add, edit and remove them; the relay adds online, model, lastSeen...
+    // tokenSha256 is a hash: the token itself is shown once, when the PC is added, and stored nowhere.
+    match /hosts/{hostId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.owner == request.auth.uid);
+      allow delete: if isAdmin();
+      allow create: if isAdmin() && validId(hostId)
+        && request.resource.data.keys().hasOnly(['name', 'owner', 'shared', 'enabled', 'tokenSha256', 'relayId'])
+        && request.resource.data.tokenSha256.matches('^[0-9a-f]{64}$') && validRelayChoice();
+      allow update: if isAdmin() && changes(['name', 'owner', 'shared', 'enabled', 'tokenSha256', 'relayId'])
+        && request.resource.data.tokenSha256.matches('^[0-9a-f]{64}$') && validRelayChoice();
+    }
+
+    // Everyone's daily totals: counts with no user ids in them, shown to every signed-in user on "Everyone".
+    match /stats/{day} {
+      allow read: if signedIn();
+      allow delete: if isAdmin(); // Account -> Test data
+    }
+
+    match /status/{doc} {
+      allow read: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,549 @@
+{
+  "locale_name": "English",
+  "locale": "EN",
+  "url_cannot_be_empty": "URL cannot be empty",
+  "sent_url_is_invalid": "Sent URL is invalid",
+  "server_response_took_too_long": "Server response took too long",
+  "unknown_error": "Unknown error",
+  "error_while_trying_to_copy_url": "Error while trying to copy URL",
+  "url_copied_successfully": "URL copied successfully",
+  "app_title": "App Template",
+  "empty": "Empty",
+  "url": "Url",
+  "loading": "Loading",
+  "end_of_history": "End of history",
+  "showing_x_history": "{count, plural, =0{Empty history} =1{one item in the history} other{showing {count} items in History}}",
+  "sign_in": "Sign in",
+  "create_account": "Create account",
+  "email": "Email",
+  "password": "Password",
+  "new_password": "New password",
+  "confirm_password": "Confirm password",
+  "show_password": "Show password",
+  "hide_password": "Hide password",
+  "forgot_password": "Forgot password?",
+  "i_do_not_have_an_account": "I don't have an account",
+  "i_already_have_an_account": "I already have an account",
+  "sign_in_with_a_code": "Sign in with a code",
+  "continue_without_an_account": "Continue without an account",
+  "create_an_account_to_keep_your_data": "Create an account to keep your data",
+  "recover_password": "Recover password",
+  "enter_your_email_to_receive_a_reset_link": "Enter your email to receive a reset link",
+  "send_link": "Send link",
+  "check_your_email": "Check your email",
+  "back_to_sign_in": "Back to sign in",
+  "create_a_new_password": "Create a new password",
+  "save_new_password": "Save new password",
+  "password_changed": "Password changed",
+  "your_password_was_changed": "Your password was changed. Sign in with the new one.",
+  "invalid_link": "Invalid link",
+  "this_link_is_invalid_or_has_expired": "This link is invalid or has expired. Ask for a new one.",
+  "verify_your_email": "Verify your email",
+  "resend_email": "Resend email",
+  "email_sent": "Email sent",
+  "i_verified_my_email": "I verified my email",
+  "email_not_verified_yet": "Email not verified yet",
+  "email_verified": "Email verified",
+  "your_email_is_verified": "Your email is verified",
+  "continue_to_the_app": "Continue",
+  "sign_out": "Sign out",
+  "sign_in_to_verify_your_email": "Sign in to verify your email",
+  "phone_number": "Phone number",
+  "phone_number_example": "+1 555 555 0100",
+  "enter_your_email_to_receive_a_code": "Enter your email to receive a code",
+  "enter_your_phone_number_to_receive_a_code": "Enter your phone number, with the country code, to receive a code",
+  "send_code": "Send code",
+  "code": "Code",
+  "verify_code": "Verify code",
+  "resend_code": "Resend code",
+  "code_sent": "Code sent",
+  "use_another_email": "Use another email",
+  "use_another_phone_number": "Use another phone number",
+  "try_again": "Try again",
+  "continue_with_x": "Continue with {x}",
+  "if_x_has_an_account_we_sent_a_reset_link": "If {x} has an account, we sent it a link to create a new password.",
+  "open_the_verification_link_sent_to_x": "Open the verification link sent to {x}, then come back here.",
+  "enter_the_code_sent_to_x": "Enter the code sent to {x}",
+  "wrong_email_or_password": "Wrong email or password",
+  "this_email_already_has_an_account": "This email already has an account",
+  "this_account_uses_another_sign_in_method": "This account uses another sign-in method",
+  "this_password_is_too_weak": "This password is too weak",
+  "enter_a_valid_email": "Enter a valid email",
+  "enter_a_valid_phone_number": "Enter a valid phone number, with the country code",
+  "this_code_is_incorrect": "This code is incorrect",
+  "this_code_has_expired": "This code or link has expired. Ask for a new one.",
+  "too_many_attempts_try_again_later": "Too many attempts. Try again later.",
+  "this_account_is_disabled": "This account is disabled",
+  "your_session_has_expired": "Your session has expired. Sign in again.",
+  "sign_in_again_to_continue": "Sign in again to continue",
+  "sign_in_cancelled": "Sign-in cancelled",
+  "could_not_reach_the_server": "Could not reach the server",
+  "this_sign_in_method_is_not_available": "This sign-in method is not available",
+  "password_cannot_be_empty": "Password cannot be empty",
+  "password_must_have_at_least_x_characters": "Password must have at least {x} characters",
+  "passwords_do_not_match": "Passwords do not match",
+  "code_cannot_be_empty": "Code cannot be empty",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "language": "Language",
+  "system_language": "System language",
+  "could_not_load_or_save_settings": "Could not load or save the settings",
+  "system_theme": "System",
+  "light_theme": "Light",
+  "dark_theme": "Dark",
+  "account": "Account",
+  "guest": "Guest",
+  "you_are_not_signed_in": "You are not signed in",
+  "change_password": "Change password",
+  "we_will_send_a_link_to_x": "We will send a link to {x}",
+  "sign_out_and_lose_your_data": "Sign out and lose your data?",
+  "create_an_account_before_signing_out": "You are using the app without an account. Create one before signing out to keep your data.",
+  "cancel": "Cancel",
+  "delete_account": "Delete account",
+  "delete_your_account": "Delete your account?",
+  "your_account_will_be_deleted_for_good": "Your account and its data will be deleted for good. This can't be undone.",
+  "your_calm_feed": "Your Calm Feed",
+  "admin": "Admin",
+  "refresh": "Refresh",
+  "save": "Save",
+  "online": "Online",
+  "offline": "Offline",
+  "this_month": "This month",
+  "items_checked_by_the_ai_no_limit": "items checked by the AI, no limit",
+  "items_checked_by_the_ai_of_x": "items checked by the AI, of {x} a month",
+  "@items_checked_by_the_ai_of_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "limit_reached_keywords_until_next_month": "Limit reached: Calm Feed uses only your keywords until next month.",
+  "last_x_days": "Last {x} days",
+  "@last_x_days": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "everyone_last_x_days": "Everyone, last {x} days",
+  "@everyone_last_x_days": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "x_items_judged_y_without_ai": "{x} items judged, {y} without the AI",
+  "@x_items_judged_y_without_ai": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "x_y_items": "{x} · {y} items",
+  "@x_y_items": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "x_items": "{x} items",
+  "@x_items": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "already_judged": "Already judged",
+  "an_ai_host": "An AI host",
+  "free_apis": "Free APIs",
+  "paid_api": "Paid API",
+  "keywords_only": "Keywords only",
+  "where_verdicts_come_from": "Where verdicts come from",
+  "tried_in_this_order_keywords_when_none_answers": "Tried in this order. When none answers, the extension uses your keywords.",
+  "free_tiers_while_their_daily_allowance_lasts": "Free tiers, while their daily allowance lasts",
+  "a_cheap_paid_model_always_available": "A cheap paid model, always available",
+  "not_available_on_your_account": "Not available on your account",
+  "devices": "Devices",
+  "x_devices": "{x, plural, =0{No devices} =1{1 device} other{{x} devices}}",
+  "@x_devices": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "no_devices_yet": "No devices yet. Sign in to the extension on a browser and it shows up here.",
+  "unnamed_device": "Unnamed device",
+  "forget_this_device": "Forget this device",
+  "last_seen_x": "last seen {x}",
+  "@last_seen_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "your_ai_hosts": "Your AI hosts",
+  "ai_hosts": "AI hosts",
+  "sign_in_to_see_your_ai_hosts": "Sign in to see your AI hosts",
+  "could_not_load_your_ai_hosts": "Couldn't load your AI hosts",
+  "ai_host_id": "AI host id",
+  "in_the_infrastructure": "In the infrastructure",
+  "ai_hosts_in_the_infrastructure": "AI hosts in the infrastructure",
+  "no_ai_host_is_in_the_infrastructure_yet": "No AI host is in the infrastructure yet: put one in from My AI hosts.",
+  "register_an_ai_host_from_the_extension_settings": "Register an AI host from the extension's settings, under AI judge.",
+  "no_ai_hosts_yet": "No AI hosts yet",
+  "model_loaded": "model loaded",
+  "model_not_loaded": "model not loaded",
+  "never_connected": "never connected",
+  "x_answered_today": "{x} answered today",
+  "@x_answered_today": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "shared_with_everyone": "shared with everyone",
+  "nothing_here_yet": "Nothing here yet",
+  "sign_in_to_the_extension_with_this_account": "Sign in to the Calm Feed extension with this account. Its usage shows up here once it checks its first posts.",
+  "sign_in_to_see_your_dashboard": "Sign in to see your dashboard",
+  "could_not_load_your_dashboard": "Could not load your dashboard",
+  "this_page_is_for_admins": "This page is for admins",
+  "could_not_load_the_admin_dashboard": "Could not load the admin dashboard",
+  "relay": "Relay",
+  "the_relay_has_not_reported_yet": "The relay hasn't reported yet.",
+  "started_x": "started {x}",
+  "@started_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "x_verdicts_in_memory": "{x} verdicts in memory",
+  "@x_verdicts_in_memory": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "overview": "Overview",
+  "active_users_today": "Active users today",
+  "active_devices_today": "Active devices today",
+  "items_this_month": "Items this month",
+  "api_cost_this_month": "API cost this month",
+  "api_tokens_in_this_month": "API tokens in this month",
+  "api_tokens_out_this_month": "API tokens out this month",
+  "ai_host_tokens_in_this_month": "AI host tokens in this month",
+  "ai_host_tokens_out_this_month": "AI host tokens out this month",
+  "users": "Users",
+  "ai_apis": "AI APIs",
+  "today_as_the_relay_last_reported": "Today, as the relay last reported",
+  "free": "free",
+  "paid": "paid",
+  "x_requests_today": "{x} requests today",
+  "@x_requests_today": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "x_left": "{x} left",
+  "@x_left": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "x_failed": "{x} failed",
+  "@x_failed": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "no_api_key": "no API key",
+  "resting_after_errors": "resting after errors",
+  "most_recently_seen_first": "Most recently seen first",
+  "no_users_yet": "No users yet",
+  "no_limit": "no limit",
+  "x_a_month": "{x} a month",
+  "@x_a_month": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "items_a_month": "Items a month",
+  "empty_is_no_limit": "Empty is no limit",
+  "add_api": "Add API",
+  "edit_api": "Edit API",
+  "api_id": "Name",
+  "api_id_help": "Lowercase letters, digits and dashes, like groq-free",
+  "free_tier": "Free tier",
+  "free_tier_help": "Tried before paid APIs, while its daily allowance lasts",
+  "api_address": "Address (OpenAI-compatible API)",
+  "model": "Model",
+  "requests_a_day": "Requests a day",
+  "input_price": "Input price",
+  "output_price": "Output price",
+  "extra_request_fields": "Extra request fields (JSON)",
+  "api_key": "API key",
+  "api_key_write_only": "Once saved, nobody can read it back, not even admins",
+  "api_key_keep": "Empty keeps the current key",
+  "api_key_from_x": "Now read from the relay's {x} variable",
+  "@api_key_from_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "in_use": "In use",
+  "remove": "Remove",
+  "remove_x": "Remove {x}?",
+  "@remove_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "remove_api_body": "The relay stops using it within a minute, and its key is deleted.",
+  "the_relay_stops_accepting_it_within_a_minute": "The relay stops accepting it within a minute.",
+  "no_apis_yet": "No APIs yet",
+  "display_name": "Name shown",
+  "my_ai_host": "My AI host",
+  "owner": "Owner",
+  "nobody": "Nobody",
+  "settings_for_x": "Settings for {x}",
+  "@settings_for_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "copy": "Copy",
+  "copied": "Copied",
+  "done": "Done",
+  "error_invalid_id": "Use lowercase letters, digits and dashes",
+  "error_id_taken": "Already in use",
+  "error_invalid_api_address": "Use an https:// address",
+  "error_missing_model": "Enter the model's name",
+  "error_invalid_json": "Not a JSON object",
+  "error_missing_name": "Enter a name",
+  "price_unit": "$ per million tokens",
+  "remember_me": "Remember me",
+  "terms_of_service": "Terms of Service",
+  "privacy_policy": "Privacy Policy",
+  "by_continuing_you_agree_to": "By continuing, you agree to our",
+  "this_document_is_not_available_yet": "This document isn't available yet.",
+  "it_opened_in_your_browser": "It opened in your browser.",
+  "open_again": "Open again",
+  "usage_for_everyone": "Usage for everyone",
+  "usage_for_everyone_subtitle": "What users may use, unless they have their own settings",
+  "own_settings": "Own settings",
+  "off_uses_the_settings_for_everyone": "Off: uses the settings for everyone",
+  "settings_for_everyone": "settings for everyone",
+  "edit": "Edit",
+  "everyone": "Everyone",
+  "your_usage": "Your usage",
+  "admin_overview": "Overview",
+  "ai_hosts": "AI hosts",
+  "calm_feed_together": "Calm Feed together",
+  "totals_for_everyone_no_one_in_particular": "Totals for everyone, never anyone in particular",
+  "people_on_the_last_day": "People on the last day",
+  "devices_on_the_last_day": "Devices on the last day",
+  "posts_checked_this_month": "Posts checked this month",
+  "answered_from_memory": "Answered from memory",
+  "who_answered": "Who answered",
+  "calm_feed": "Calm Feed",
+  "what_users_are_told": "What users are told",
+  "changing_these_asks_everyone_again": "Users agree to these before titles are sent here. Changing any of them asks everyone again.",
+  "company": "Company",
+  "privacy_policy_link": "Privacy policy link",
+  "error_invalid_privacy_link": "Use an https:// link, or leave it empty.",
+  "trains_on_your_data": "Trains on what it receives",
+  "not_stated": "Not stated",
+  "no_answer": "No",
+  "yes_answer": "Yes",
+  "keeps_requests": "Keeps requests",
+  "keeps_requests_hint": "Not stored",
+  "region": "Region",
+  "region_hint": "United States",
+  "test_provider": "Test provider",
+  "test_provider_help": "The relay answers with random verdicts that expire after 10 minutes. Calls nothing.",
+  "audit_and_privacy": "Audit & privacy",
+  "who_may_audit_your_titles": "Who may audit your titles",
+  "titles_are_always_encrypted_choices_apply_to_every_device": "Titles are always encrypted on the way. Your choices apply to every device on your account.",
+  "your_ai_hosts_through_the_relay": "Your AI hosts, through the relay",
+  "your_own_ai_hosts_registered_from_the_extension_end_to_end": "Your own AI hosts, registered from the extension. End to end: the relay can't open the titles.",
+  "calm_feed_gpu_hosts": "Calm Feed GPU Hosts",
+  "audited_on_the_ai_hosts_admins_put_in_calm_feeds_infrastructure": "Audited on the AI hosts admins put in Calm Feed's infrastructure, when your own are offline.",
+  "ai_providers": "AI providers",
+  "allowing_one_agrees_to_its_terms_and_privacy_policy": "Titles are never linked to you. Allowing one agrees to its terms of use and privacy policy, summed up under its name; if they change, you're asked again.",
+  "no_ai_providers_are_offered_yet": "No AI providers are offered yet.",
+  "privacy_status": "Privacy status",
+  "local_model_and_own_key_are_set_in_the_extension": "The local AI model and your own API key are set in the extension: they work without an account.",
+  "can_the_relay_process_your_titles": "Can the relay process your titles?",
+  "yes_only_in_memory_to_pass_them_on": "Yes, only in memory, to pass them on to the audits you allowed. Nothing is stored.",
+  "no_encrypted_end_to_end_for_your_own_ai_host": "No. They're encrypted end to end for your own AI host.",
+  "can_calm_feed_gpu_hosts_process_them": "Can Calm Feed GPU Hosts process them?",
+  "yes_only_in_memory_when_your_ai_hosts_are_offline": "Yes, only in memory, when your AI hosts are offline. Nothing is stored.",
+  "can_third_parties_process_them": "Can third parties process them?",
+  "yes_x_never_linked_to_you": "Yes: {x}. Titles are never linked to you, and each handles them under its own terms of use and privacy policy.",
+  "@yes_x_never_linked_to_you": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "no_only_your_own_ai_hosts_and_calm_feed": "No. Only your own AI hosts and Calm Feed.",
+  "are_titles_stored_online": "Are titles stored online?",
+  "no_titles_never_are_verdicts_stay_on_each_device": "No. Titles never are; verdicts stay on each device.",
+  "relay_server": "Relay server",
+  "empty_uses_the_relay_calm_feed_publishes": "Empty uses the relay Calm Feed publishes. Every device on your account uses this address.",
+  "relay_address": "Relay address",
+  "https_relay_example_com": "https://relay.example.com",
+  "error_invalid_relay_address": "Use an http:// or https:// address, or leave it empty.",
+  "sign_in_to_see_your_privacy_choices": "Sign in to see your privacy choices",
+  "could_not_load_your_privacy_choices": "Could not load your privacy choices",
+  "x_at_y": "{x} · {y}",
+  "@x_at_y": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "every_relay": "Every relay",
+  "the_relay_users_are_pointed_to": "The relay users are pointed to",
+  "relay_servers": "Relay servers",
+  "relay_servers_help": "Relays you added. Point users here sends every extension to that address; an address typed in a browser's extension settings still comes first.",
+  "no_relay_servers_yet": "No relay servers yet. Add one with its address.",
+  "add_relay_server": "Add relay server",
+  "edit_relay_server": "Edit relay server",
+  "relay_id": "Relay id",
+  "relay_id_help": "Its relay_id in config.json (lowercase letters, digits and dashes).",
+  "home_pc": "Home PC",
+  "where_extensions_and_ai_hosts_reach_it": "Where extensions and AI hosts reach it.",
+  "no_address_yet": "No address yet",
+  "running": "Running",
+  "users_are_pointed_here": "Users are pointed here",
+  "point_users_here": "Point users here",
+  "remove_relay_body": "It disappears from this list. Users pointed to it stay pointed there until you point them elsewhere.",
+  "infrastructure": "Infrastructure",
+  "third_party_ai": "Third-party AI",
+  "test_data": "Test data",
+  "clear": "Clear",
+  "clear_your_usage": "Clear your usage",
+  "clear_your_usage_help": "Deletes every day of your usage, and the fake devices the demo script added. It can't be undone.",
+  "clear_everyones_usage": "Clear everyone's usage",
+  "clear_everyones_usage_help": "Deletes every day of Everyone's totals. Each user's own usage stays. It can't be undone.",
+  "your_usage_was_cleared": "Your usage was cleared.",
+  "everyones_usage_was_cleared": "Everyone's usage was cleared.",
+  "could_not_clear_the_usage": "Could not clear the usage. Try again.",
+  "fill_usage_with_the_demo_data_script": "To fill it with fake data: python3 tools/demo_data.py --usage-of you@example.com, or --global-usage.",
+  "checked_by_the_ai": "Checked by the AI",
+  "monthly_limit": "Monthly limit",
+  "left_this_month": "Left this month",
+  "device": "Device",
+  "browser": "Browser",
+  "version": "Version",
+  "last_seen": "Last seen",
+  "items": "Items",
+  "name": "Name",
+  "status": "Status",
+  "today": "Today",
+  "id": "ID",
+  "may_use": "May use",
+  "tier": "Tier",
+  "requests": "Requests",
+  "left": "Left",
+  "failed": "Failed",
+  "off": "Off",
+  "working": "Working",
+  "general": "General",
+  "connection": "Connection",
+  "limits_and_prices": "Limits and prices",
+  "this_api_does_not_exist": "This API doesn't exist.",
+  "this_ai_host_does_not_exist": "This AI host doesn't exist.",
+  "this_relay_does_not_exist": "This relay server doesn't exist.",
+  "edit_x": "Edit {x}",
+  "@edit_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "x_relay_servers": "{x, plural, =0{No relay servers} =1{1 relay server} other{{x} relay servers}}",
+  "@x_relay_servers": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "x_of_y_online": "{x} of {y} online",
+  "@x_of_y_online": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      },
+      "y": {
+        "type": "int"
+      }
+    }
+  },
+  "never": "Never",
+  "in_memory_only": "In memory only",
+  "no_encrypted_end_to_end": "No, encrypted end to end",
+  "when_your_ai_hosts_are_off": "When your AI hosts are off",
+  "none": "None",
+  "can_they_train_ai_on_your_titles": "Can they train AI on your titles?",
+  "yes_x": "Yes: {x}",
+  "@yes_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "not_stated_by_x": "Not stated by {x}",
+  "@not_stated_by_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "trains_on_your_titles": "Trains on your titles",
+  "does_not_train_on_them": "Doesn't train on them",
+  "training_not_stated": "Training not stated",
+  "default_relay": "Default"
+}
