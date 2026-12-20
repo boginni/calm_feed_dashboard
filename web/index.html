@@ -31,8 +31,45 @@
 
   <title>calm_feed_dashboard</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    :root { color-scheme: light dark; --splash-background: #FEF7FF; }
+    :root[data-theme="dark"] { --splash-background: #141218; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --splash-background: #141218; }
+    }
+    html, body { margin: 0; height: 100%; background: var(--splash-background); }
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--splash-background); transition: opacity 300ms ease;
+    }
+    #splash img { width: 96px; height: 96px; animation: splash-breathe 1.8s ease-in-out infinite; }
+    #splash.is-done { opacity: 0; pointer-events: none; }
+    @keyframes splash-breathe { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.06); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } }
+  </style>
+  <script>
+    // The theme chosen in the app (saved by its settings), so the splash matches what comes after it.
+    (function () {
+      try {
+        var saved = localStorage.getItem('settings') || localStorage.getItem('flutter.settings');
+        var settings = saved && JSON.parse(saved);
+        if (typeof settings === 'string') settings = JSON.parse(settings);
+        var mode = settings && settings.themeMode;
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+      } catch (error) {}
+    })();
+  </script>
 </head>
 <body>
+  <div id="splash" aria-hidden="true"><img src="icons/Icon-192.png" alt=""></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      splash.classList.add('is-done');
+      setTimeout(function () { splash.remove(); }, 400);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

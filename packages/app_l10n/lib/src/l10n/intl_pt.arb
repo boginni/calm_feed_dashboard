@@ -357,5 +357,8 @@
   "trains_on_your_titles": "Treina com seus títulos",
   "does_not_train_on_them": "Não treina com eles",
   "training_not_stated": "Treino não informado",
-  "default_relay": "Padrão"
+  "default_relay": "Padrão",
+  "change_name": "Alterar nome",
+  "name_cannot_be_empty": "O nome não pode ficar vazio",
+  "current_password": "Senha atual"
 }

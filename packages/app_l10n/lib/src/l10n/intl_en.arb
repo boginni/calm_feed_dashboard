@@ -545,5 +545,8 @@
   "trains_on_your_titles": "Trains on your titles",
   "does_not_train_on_them": "Doesn't train on them",
   "training_not_stated": "Training not stated",
-  "default_relay": "Default"
+  "default_relay": "Default",
+  "change_name": "Change name",
+  "name_cannot_be_empty": "Name cannot be empty",
+  "current_password": "Current password"
 }
