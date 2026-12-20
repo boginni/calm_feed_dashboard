@@ -30,9 +30,12 @@ class UserProfileEntity {
 
   final DateTime? lastSeen;
 
-  List<AuditSourceEnum> get usedSources => [
-    for (final source in AuditSourceEnum.values)
-      if (allowedSources.contains(source) && chosenSources.contains(source))
-        source,
-  ];
+  List<AuditSourceEnum> get usedSources {
+    return AuditSourceEnum.values.where((source) {
+      final isAllowed = allowedSources.contains(source);
+      final isChosen = chosenSources.contains(source);
+
+      return isAllowed && isChosen;
+    }).toList();
+  }
 }

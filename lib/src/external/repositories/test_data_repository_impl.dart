@@ -22,13 +22,16 @@ class TestDataRepositoryImpl implements TestDataRepository {
         'devices',
         parentPath: userPath,
       );
+      final demoDeviceDocuments = deviceDocuments.where(
+        (document) => MapReadingFormat(document.data).flag('demo'),
+      );
 
       await Future.wait([
         for (final document in usageDocuments)
           firestore.deleteDocument('$userPath/usage/${document.id}'),
-        for (final document in deviceDocuments)
-          if (MapReadingFormat(document.data).flag('demo'))
-            firestore.deleteDocument('$userPath/devices/${document.id}'),
+
+        for (final document in demoDeviceDocuments)
+          firestore.deleteDocument('$userPath/devices/${document.id}'),
       ]);
 
       return const Result.success();

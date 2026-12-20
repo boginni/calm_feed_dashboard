@@ -15,6 +15,7 @@ class AdminFailureComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final canRetry = !isNotAdmin;
 
     return Center(
       child: Padding(
@@ -29,7 +30,7 @@ class AdminFailureComponent extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
-            if (!isNotAdmin) ...[
+            if (canRetry) ...[
               const SizedBox(height: 16),
               FilledButton(onPressed: onRetry, child: Text(l10n.try_again)),
             ],

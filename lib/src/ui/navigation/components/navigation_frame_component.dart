@@ -36,11 +36,12 @@ class NavigationFrameComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= wideWidth;
+    final isNarrow = !isWide;
     final menu = NavigationMenu(
       selected: section,
       isAdmin: isAdmin,
       onSelect: (selected) {
-        if (!isWide) {
+        if (isNarrow) {
           Navigator.of(context).pop();
         }
 
@@ -61,13 +62,13 @@ class NavigationFrameComponent extends StatelessWidget {
               ),
         title: Text(title),
         actions: actions,
-        automaticallyImplyLeading: !isWide,
+        automaticallyImplyLeading: isNarrow,
       ),
       drawer: isWide ? null : menu,
       body: body,
     );
 
-    if (!isWide) {
+    if (isNarrow) {
       return page;
     }
 

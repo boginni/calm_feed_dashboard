@@ -27,10 +27,11 @@ class MapReadingFormat {
   bool flag(String fieldName) => data[fieldName] == true;
 
   /// The field's value when it is a boolean; null when missing or anything else.
-  bool? optionalFlag(String fieldName) => switch (data[fieldName]) {
-    final bool flag => flag,
-    _ => null,
-  };
+  bool? optionalFlag(String fieldName) {
+    final fieldValue = data[fieldName];
+
+    return fieldValue is bool ? fieldValue : null;
+  }
 
   /// True unless the field is `false`: for switches that default to on.
   bool flagOn(String fieldName) => data[fieldName] != false;
@@ -43,10 +44,7 @@ class MapReadingFormat {
   };
 
   List<String> texts(String fieldName) => switch (data[fieldName]) {
-    final List<Object?> values => [
-      for (final listedValue in values)
-        if (listedValue is String) listedValue,
-    ],
+    final List<Object?> values => values.whereType<String>().toList(),
     _ => const [],
   };
 
@@ -56,10 +54,17 @@ class MapReadingFormat {
         _ => const {},
       });
 
-  Map<String, int> integers(String fieldName) => {
-    for (final MapEntry(key: countName, value: count) in child(
-      fieldName,
-    ).data.entries)
-      if (count is num) countName: count.toInt(),
-  };
+  Map<String, int> integers(String fieldName) {
+    final counts = <String, int>{};
+
+    for (final countField in child(fieldName).data.entries) {
+      final count = countField.value;
+
+      if (count is num) {
+        counts[countField.key] = count.toInt();
+      }
+    }
+
+    return counts;
+  }
 }

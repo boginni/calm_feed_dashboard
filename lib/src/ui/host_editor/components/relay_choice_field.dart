@@ -36,6 +36,7 @@ class RelayChoiceField extends StatelessWidget {
       decoration: InputDecoration(labelText: l10n.relay),
       items: [
         DropdownMenuItem(value: '', child: Text(emptyLabel)),
+
         for (final relay in relays)
           DropdownMenuItem(
             value: relay.id,

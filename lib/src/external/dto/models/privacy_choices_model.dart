@@ -19,15 +19,16 @@ class PrivacyChoicesModel {
     final fields = MapReadingFormat(document.data);
     final consents = fields.child('consents');
     final audit = fields.child('audit');
+    final consentedProviderIds = consents.data.keys.where(
+      (consentId) => consentId != gpuHostsConsentKey,
+    );
 
     return PrivacyChoicesEntity(
       providers: providers,
       agreedPolicyVersions: {
-        for (final providerId in consents.data.keys)
-          if (providerId != gpuHostsConsentKey)
-            providerId:
-                consents.child(providerId).optionalInteger('policyVersion') ??
-                1,
+        for (final providerId in consentedProviderIds)
+          providerId:
+              consents.child(providerId).optionalInteger('policyVersion') ?? 1,
       },
       allowsGpuHosts: consents.data.containsKey(gpuHostsConsentKey),
       chosenSources: audit.data.containsKey('sources')
@@ -40,10 +41,9 @@ class PrivacyChoicesModel {
   static List<ProviderConfigEntity> offeredProviders(
     List<ProviderConfigEntity> allProviders,
   ) {
-    final enabledProviders = [
-      for (final provider in allProviders)
-        if (provider.isEnabled) provider,
-    ];
+    final enabledProviders = allProviders
+        .where((provider) => provider.isEnabled)
+        .toList();
 
     enabledProviders.sort((firstProvider, secondProvider) {
       final isSameTier = firstProvider.isFree == secondProvider.isFree;

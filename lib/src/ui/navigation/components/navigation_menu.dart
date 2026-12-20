@@ -22,10 +22,11 @@ class NavigationMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final sections = [
-      for (final section in NavigationSectionEnum.values)
-        if (isAdmin || !section.isAdminOnly) section,
-    ];
+    final sections = NavigationSectionEnum.values.where((section) {
+      final isOpenToEveryone = section.isAdminOnly == false;
+
+      return isAdmin || isOpenToEveryone;
+    }).toList();
 
     return NavigationDrawer(
       selectedIndex: sections.indexOf(selected),
@@ -41,6 +42,7 @@ class NavigationMenu extends StatelessWidget {
             ],
           ),
         ),
+
         for (final section in sections) ...[
           if (section == NavigationSectionEnum.admin)
             Padding(

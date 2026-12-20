@@ -76,6 +76,7 @@ class AuditChoicesCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(l10n.no_ai_providers_are_offered_yet),
             ),
+
           for (final provider in choices.providers)
             ProviderConsentTile(
               provider: provider,

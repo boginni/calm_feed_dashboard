@@ -61,6 +61,7 @@ class TestDataSettingsComponent extends StatelessWidget {
                       : Text(l10n.clear),
                 ),
               ),
+
             const SizedBox(height: 8),
             Text(
               statusText,

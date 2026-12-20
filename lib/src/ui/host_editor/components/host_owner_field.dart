@@ -32,6 +32,7 @@ class HostOwnerField extends StatelessWidget {
       decoration: InputDecoration(labelText: l10n.owner),
       items: [
         DropdownMenuItem(value: '', child: Text(l10n.nobody)),
+
         for (final user in users)
           DropdownMenuItem(
             value: user.id,

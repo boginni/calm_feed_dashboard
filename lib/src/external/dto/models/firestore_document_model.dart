@@ -12,9 +12,10 @@ class FirestoreDocumentModel {
     return FirestoreDocumentModel(
       id: name.split('/').last,
       data: {
-        for (final MapEntry(key: fieldName, value: firestoreValue)
-            in fields.entries)
-          fieldName: decodeValue(firestoreValue as Map<String, dynamic>),
+        for (final firestoreField in fields.entries)
+          firestoreField.key: decodeValue(
+            firestoreField.value as Map<String, dynamic>,
+          ),
       },
     );
   }
@@ -39,9 +40,10 @@ class FirestoreDocumentModel {
           const {};
 
       return {
-        for (final MapEntry(key: fieldName, value: firestoreValue)
-            in fields.entries)
-          fieldName: decodeValue(firestoreValue as Map<String, dynamic>),
+        for (final firestoreField in fields.entries)
+          firestoreField.key: decodeValue(
+            firestoreField.value as Map<String, dynamic>,
+          ),
       };
     }
 
@@ -65,7 +67,7 @@ class FirestoreDocumentModel {
   static Map<String, dynamic> encodeValue(Object? plainValue) {
     return switch (plainValue) {
       null => {'nullValue': null},
-      final bool flag => {'booleanValue': flag},
+      bool() => {'booleanValue': plainValue},
       final int number => {'integerValue': '$number'},
       final double number => {'doubleValue': number},
       final String text => {'stringValue': text},
@@ -79,9 +81,8 @@ class FirestoreDocumentModel {
       final Map<String, Object?> fields => {
         'mapValue': {
           'fields': {
-            for (final MapEntry(key: fieldName, value: fieldValue)
-                in fields.entries)
-              fieldName: encodeValue(fieldValue),
+            for (final plainField in fields.entries)
+              plainField.key: encodeValue(plainField.value),
           },
         },
       },

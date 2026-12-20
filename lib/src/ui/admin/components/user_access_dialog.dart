@@ -49,6 +49,7 @@ class UserAccessDialog extends StatelessWidget {
                     title: Text(l10n.own_settings),
                     subtitle: Text(l10n.off_uses_the_settings_for_everyone),
                   ),
+
                 for (final source in AuditSourceEnum.values)
                   CheckboxListTile(
                     contentPadding: EdgeInsets.zero,
@@ -63,6 +64,7 @@ class UserAccessDialog extends StatelessWidget {
                       AuditSourceEnum.paid => l10n.paid_api,
                     }),
                   ),
+
                 const SizedBox(height: 12),
                 TextField(
                   controller: store.limitController,

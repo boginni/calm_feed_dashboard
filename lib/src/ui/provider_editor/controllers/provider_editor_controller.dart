@@ -99,8 +99,8 @@ class ProviderEditorController {
     _form?.isTest = isTest;
   }
 
-  void setTrainsOnData(bool? trainsOnData) {
-    _form?.trainsOnData = trainsOnData;
+  void setTrainsOnData(bool? doesTrainOnData) {
+    _form?.trainsOnData = doesTrainOnData;
   }
 
   /// Saves the API, and its key when one was typed; true when the editor can close. On a mistake it shows the

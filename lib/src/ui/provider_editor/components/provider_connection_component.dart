@@ -20,12 +20,14 @@ class ProviderConnectionComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final error = store.error;
+    final doesCallRealApi = !store.isTest;
+    final isKeyFromRelayEnvironment = !store.hasKey && store.keyEnv.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 16,
       children: [
-        if (!store.isTest) ...[
+        if (doesCallRealApi) ...[
           TextField(
             controller: store.baseUrlController,
             enabled: isEditable,
@@ -61,8 +63,7 @@ class ProviderConnectionComponent extends StatelessWidget {
             helperMaxLines: 2,
             helperText: [
               if (store.hasKey) l10n.api_key_keep,
-              if (!store.hasKey && store.keyEnv.isNotEmpty)
-                l10n.api_key_from_x(store.keyEnv),
+              if (isKeyFromRelayEnvironment) l10n.api_key_from_x(store.keyEnv),
               l10n.api_key_write_only,
             ].join('. '),
           ),

@@ -42,8 +42,11 @@ class UserProfileModel {
     for (final id in ids) ?AuditSourceEnum.fromId(id),
   ];
 
-  static List<String> idsOf(List<AuditSourceEnum> sources) => [
-    for (final source in AuditSourceEnum.values)
-      if (sources.contains(source)) source.id,
-  ];
+  static List<String> idsOf(List<AuditSourceEnum> sources) {
+    final sourcesInOrder = AuditSourceEnum.values.where(sources.contains);
+
+    return [
+      for (final source in sourcesInOrder) source.id,
+    ];
+  }
 }

@@ -139,32 +139,35 @@ class FirestoreDatasource {
       options: await _authorizedOptions(),
     );
 
+    final rows = (response.data ?? const []).cast<Map<String, dynamic>>();
+    final foundDocuments = rows
+        .map((row) => row['document'])
+        .whereType<Map<String, dynamic>>();
+
     return [
-      for (final row in response.data ?? const [])
-        if ((row as Map<String, dynamic>)['document'] != null)
-          FirestoreDocumentModel.fromJson(
-            row['document'] as Map<String, dynamic>,
-          ),
+      for (final document in foundDocuments)
+        FirestoreDocumentModel.fromJson(document),
     ];
   }
 
-  /// Changes only `fields` of a document; unless `mustExist`, creates it when it doesn't exist.
+  /// Changes only `fields` of a document; unless `needsExistingDocument`, creates it when it doesn't exist.
   Future<void> updateFields(
     String path,
     Map<String, Object?> fields, {
-    bool mustExist = true,
+    bool needsExistingDocument = true,
   }) async {
     await dio.patch<void>(
       '$documentsUrl/$path',
       queryParameters: {
         'updateMask.fieldPaths': fields.keys.toList(),
-        if (mustExist) 'currentDocument.exists': true,
+        if (needsExistingDocument) 'currentDocument.exists': true,
       },
       data: {
         'fields': {
-          for (final MapEntry(key: fieldName, value: fieldValue)
-              in fields.entries)
-            fieldName: FirestoreDocumentModel.encodeValue(fieldValue),
+          for (final changedField in fields.entries)
+            changedField.key: FirestoreDocumentModel.encodeValue(
+              changedField.value,
+            ),
         },
       },
       options: (await _authorizedOptions()).copyWith(

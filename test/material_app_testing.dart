@@ -21,12 +21,12 @@ class _MaterialAppTestingState extends State<MaterialAppTesting> {
   ThemeData get lightTheme => ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-  ).withAppTheme(usesCustomFont: false);
+  ).withAppTheme(shouldUseCustomFont: false);
 
   ThemeData get darkTheme => ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-  ).withAppTheme(usesCustomFont: false);
+  ).withAppTheme(shouldUseCustomFont: false);
 
   @override
   Widget build(BuildContext context) {

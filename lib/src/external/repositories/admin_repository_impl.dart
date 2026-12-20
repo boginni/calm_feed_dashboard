@@ -159,7 +159,7 @@ class AdminRepositoryImpl implements AdminRepository {
       await firestore.updateFields(
         'config/usage',
         UsageSettingsModel.fieldsOf(settings),
-        mustExist: false,
+        needsExistingDocument: false,
       );
 
       return const Result.success();
@@ -174,7 +174,7 @@ class AdminRepositoryImpl implements AdminRepository {
       await firestore.updateFields(
         'providers/${provider.id}',
         ProviderConfigModel.fieldsOf(provider),
-        mustExist: false,
+        needsExistingDocument: false,
       );
 
       return const Result.success();
@@ -191,7 +191,7 @@ class AdminRepositoryImpl implements AdminRepository {
       await firestore.updateFields(
         'providerKeys/$providerId',
         {'key': apiKey, 'updatedAt': now},
-        mustExist: false,
+        needsExistingDocument: false,
       );
       await firestore.updateFields('providers/$providerId', {'keySetAt': now});
 
@@ -261,14 +261,14 @@ class AdminRepositoryImpl implements AdminRepository {
       await firestore.updateFields(
         'relays/${relay.id}',
         RelayServerModel.fieldsOf(relay),
-        mustExist: false,
+        needsExistingDocument: false,
       );
 
       if (wasPointedTo && isUrlChanged) {
         await firestore.updateFields(
           'config/relay',
           {'relayUrl': ''},
-          mustExist: false,
+          needsExistingDocument: false,
         );
       }
 
@@ -301,7 +301,7 @@ class AdminRepositoryImpl implements AdminRepository {
         await firestore.updateFields(
           'config/relay',
           {'relayUrl': ''},
-          mustExist: false,
+          needsExistingDocument: false,
         );
       }
 
@@ -317,7 +317,7 @@ class AdminRepositoryImpl implements AdminRepository {
       await firestore.updateFields(
         'config/relay',
         {'relayUrl': RelayServerModel.trimmedOf(relayUrl)},
-        mustExist: false,
+        needsExistingDocument: false,
       );
 
       return const Result.success();

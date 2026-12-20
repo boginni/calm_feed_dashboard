@@ -4,9 +4,9 @@ import 'package:google_fonts/google_fonts.dart';
 import '../no_transition_page_layout.dart';
 
 extension AppThemeExtension on ThemeData {
-  ThemeData withAppTheme({bool usesCustomFont = true}) {
+  ThemeData withAppTheme({bool shouldUseCustomFont = true}) {
     return copyWith(
-      textTheme: usesCustomFont
+      textTheme: shouldUseCustomFont
           ? GoogleFonts.poppinsTextTheme(textTheme)
           : textTheme,
       appBarTheme: const AppBarTheme(
